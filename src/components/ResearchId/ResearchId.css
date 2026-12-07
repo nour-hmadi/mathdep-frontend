@@ -21,3 +21,29 @@
   font-weight: 600;
   color: var(--navy);
 }
+
+/* The summary, then the full article under a thin line */
+.research-post .research-post__summary {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.research-post__body {
+  margin: 28px 0 32px;
+  border-top: 1px solid var(--line);
+}
+
+.research-post__body h2 {
+  margin: 32px 0 8px;
+  font-size: 1.35rem;
+}
+
+.research-post__body p {
+  margin: 0 0 12px;
+}
+
+.research-post__body .katex-display {
+  margin: 0.8em 0;
+}

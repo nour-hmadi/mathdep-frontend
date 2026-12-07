@@ -7,7 +7,7 @@ import { formatDate, time } from "./format";
 
 // Research posts: a picture, a text, the authors, and an optional PDF of the full paper.
 // A hidden post stays here but leaves the Research page.
-const EMPTY = { title: "", authors: "", description: "" };
+const EMPTY = { title: "", authors: "", description: "", body: "" };
 const isHidden = (post) => post.hidden === true;
 
 function Research() {
@@ -31,7 +31,7 @@ function Research() {
 
   const open = (post) => {
     setEditing(post);
-    setForm(post ? { title: post.title, authors: post.authors || "", description: post.description } : EMPTY);
+    setForm(post ? { title: post.title, authors: post.authors || "", description: post.description, body: post.body || "" } : EMPTY);
     setPicture(null);
     setPreview(post ? post.image?.url : "");
     setPdf(null);
@@ -86,7 +86,7 @@ function Research() {
             render: (post) => <img className="data-table__picture" src={post.image?.url} alt="" /> },
           { key: "title", label: "Title" },
           { key: "authors", label: "Authors" },
-          { key: "description", label: "Text",
+          { key: "description", label: "Summary",
             render: (post) => <span className="data-table__text" title={post.description}>{post.description}</span> },
           { key: "pdf", label: "PDF", value: (post) => (post.pdf?.url ? "PDF" : ""),
             render: (post) => (post.pdf?.url ? <a href={post.pdf.url} target="_blank" rel="noreferrer">Open</a> : "—") },
@@ -121,7 +121,12 @@ function Research() {
             <label>Authors <small>(e.g. Dr. Maya Haddad and Dr. Karim Saad)</small>
               <input name="authors" value={form.authors} onChange={change} />
             </label>
-            <label>Text<textarea name="description" rows="8" value={form.description} onChange={change} required /></label>
+            <label>Summary <small>(one or two sentences, shown on the cards)</small>
+              <textarea name="description" rows="3" value={form.description} onChange={change} required />
+            </label>
+            <label>Full article <small>(optional: an empty line starts a paragraph, "## " a heading; math between $ signs)</small>
+              <textarea name="body" rows="12" value={form.body} onChange={change} />
+            </label>
             {preview && <img className="admin-form__preview" src={preview} alt="" />}
             <label>Picture {editing && <small>(leave empty to keep the current one)</small>}
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePicture} />
