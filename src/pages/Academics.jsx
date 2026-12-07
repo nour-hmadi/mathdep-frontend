@@ -1,12 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader/PageHeader";
-import { NAVIGATION, PROGRAMS } from "../content/site";
+import { NAVIGATION } from "../content/site";
+import useSiteContent from "../content/useSiteContent";
 
 const academics = NAVIGATION.find((section) => section.title === "Academics");
 
 // The Academics overview: one panel per sub-page, then the programs in short.
 function Academics() {
+  const { PROGRAMS } = useSiteContent();   // from the database, like the Programs page
   return (
     <>
       <PageHeader title="Academics"
