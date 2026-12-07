@@ -1,5 +1,7 @@
 # Department of Mathematics: website
 
+[![Tests](https://github.com/nour-hmadi/mathdep-frontend/actions/workflows/tests.yml/badge.svg?branch=dev)](https://github.com/nour-hmadi/mathdep-frontend/actions/workflows/tests.yml)
+
 The React frontend of a university department's website: a public site, a Math Community where students post questions with math, profiles, and an admin dashboard. Everything on the pages comes from the API.
 
 - **Live site:** https://mathdep-portal.netlify.app
