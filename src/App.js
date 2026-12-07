@@ -22,6 +22,7 @@ import SignIn from "./pages/Auth/SignIn";
 import SignUp from "./pages/Auth/SignUp";
 import AdminDashboard from "./admin/AdminDashboard";
 import NotFound from "./pages/NotFound";
+import Profile from "./pages/Profile";
 import "./App.css";
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
             <Route path="/contactus" element={<ContactUs />} />
             <Route path="/login" element={<SignIn />} />
             <Route path="/registerusers" element={<SignUp />} />
+            <Route path="/people/:id" element={<Profile />} />
             <Route path="/pendingposts" element={<Navigate to="/admin-dashboard" replace />} />
             <Route path="/admin-dashboard" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
             <Route path="*" element={<NotFound />} />

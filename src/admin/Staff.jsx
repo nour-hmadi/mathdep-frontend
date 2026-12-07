@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api";
 import Loader from "../components/Loader/Loader";
 import DataTable from "./DataTable";
@@ -6,7 +7,7 @@ import Modal from "./Modal";
 
 // The teachers on the Teaching staff page. A hidden teacher keeps the account
 // but disappears from the public page until shown again.
-const EMPTY = { first_name: "", last_name: "", email: "", title: "", description: "" };
+const EMPTY = { first_name: "", last_name: "", email: "", title: "", description: "", website: "", password: "" };
 const isTeacher = (user) => user.isTeacher === true || user.type === "teacher";
 const fullName = (user) => (user.first_name ? `${user.first_name} ${user.last_name}` : user.name || "");
 const isHidden = (user) => user.isActive === false;
@@ -31,7 +32,7 @@ function Staff() {
   const openEdit = (teacher) => {
     setEditingId(teacher._id);
     setForm({ first_name: teacher.first_name || "", last_name: teacher.last_name || "", email: teacher.email || "",
-              title: teacher.title || "", description: teacher.description || "" });
+              title: teacher.title || "", description: teacher.description || "", website: teacher.website || "", password: "" });
     setPhoto(null);
     setError("");
   };
@@ -41,7 +42,7 @@ function Staff() {
   const save = (event) => {
     event.preventDefault();
     const data = new FormData();
-    Object.entries(form).forEach(([key, value]) => data.append(key, value));
+    Object.entries(form).forEach(([key, value]) => (key !== "password" || value) && data.append(key, value));   // an empty password keeps the old one
     if (photo) data.append("image", photo);
     setSaving(true);
     const request = editingId ? api.put(`/api/user/edit/${editingId}`, data) : api.post("/api/user/staff", data);
@@ -92,6 +93,7 @@ function Staff() {
         toolbar={<button type="button" className="admin-button" onClick={openAdd}>+ Add teacher</button>}
         actions={(teacher) => (
           <>
+            <Link className="admin-button admin-button--small admin-button--light" to={`/people/${teacher._id}`}>Profile</Link>
             <button type="button" className="admin-button admin-button--small admin-button--light" onClick={() => openEdit(teacher)}>Edit</button>
             <button type="button" className="admin-button admin-button--small admin-button--light" onClick={() => toggle(teacher)}>
               {isHidden(teacher) ? "Show" : "Hide"}
@@ -113,6 +115,14 @@ function Staff() {
               <label>Title<input name="title" value={form.title} onChange={change} placeholder="e.g. Professor of Analysis" /></label>
             </div>
             <label>Short description<textarea name="description" rows="4" value={form.description} onChange={change} /></label>
+            <div className="admin-form__row">
+              <label>Website<input name="website" type="url" value={form.website} onChange={change} placeholder="https://…" /></label>
+              {editingId && (
+                <label>New password <small>(8+ characters; lets the teacher sign in)</small>
+                  <input name="password" type="password" minLength={8} value={form.password} onChange={change} autoComplete="new-password" />
+                </label>
+              )}
+            </div>
             <label>Photo {editingId ? "(leave empty to keep the current one)" : "(optional: without one, the initials are used)"}
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPhoto(event.target.files[0])} />
             </label>

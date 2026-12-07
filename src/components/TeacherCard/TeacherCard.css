@@ -25,3 +25,11 @@
   margin: 0;
   font-size: 0.9rem;
 }
+
+.teacher__more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue);
+}

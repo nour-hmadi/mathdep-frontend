@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api";
 import Loader from "../components/Loader/Loader";
 import DataTable from "./DataTable";
@@ -71,8 +72,11 @@ function Users() {
           { key: "status", label: "Status", options: [["active", "Active"], ["off", "Deactivated"]],
             match: (user, value) => (value === "off") === isOff(user) },
         ]}
-        actions={(user) => (user._id === me ? null : (
+        actions={(user) => (user._id === me ? (
+          <Link className="admin-button admin-button--small admin-button--light" to={`/people/${user._id}`}>Profile</Link>
+        ) : (
           <>
+            <Link className="admin-button admin-button--small admin-button--light" to={`/people/${user._id}`}>Profile</Link>
             <button type="button" className="admin-button admin-button--small admin-button--light" onClick={() => toggleActive(user)}>
               {isOff(user) ? "Activate" : "Deactivate"}
             </button>

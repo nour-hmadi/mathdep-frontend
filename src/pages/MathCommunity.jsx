@@ -39,6 +39,10 @@ function MathCommunity() {
 
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {   // a link like /mathcommunity#post-<id> (from a profile) scrolls to that post
+    if (!isLoading && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [isLoading]);
+
   const failed = (err) => setError(err.response?.data?.message || "That didn't work. Try again.");
 
   const ask = (event) => {
@@ -100,11 +104,11 @@ function MathCommunity() {
               const replies = comments.filter((comment) => postOf(comment) === post._id)
                 .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
               return (
-                <article key={post._id} className="post panel">
+                <article key={post._id} id={`post-${post._id}`} className="post panel">
                   <header className="post__header">
                     {post.image ? <img className="post__avatar" src={post.image} alt="" /> : <span className="post__avatar" />}
                     <div>
-                      <strong>{post.name || "A student"}</strong>
+                      <strong>{post.user ? <Link to={`/people/${post.user}`} className="post__author">{post.name || "A student"}</Link> : post.name || "A student"}</strong>
                       <div className="post__date">{formatDate(post.createdAt)}</div>
                     </div>
                   </header>
@@ -115,7 +119,7 @@ function MathCommunity() {
                       <h4>{replies.length} {replies.length === 1 ? "reply" : "replies"}</h4>
                       {replies.map((comment) => (
                         <div key={comment._id} className="reply">
-                          <strong>{comment.name || "A student"}</strong>
+                          <strong>{comment.user ? <Link to={`/people/${comment.user}`} className="post__author">{comment.name || "A student"}</Link> : comment.name || "A student"}</strong>
                           <span className="post__date"> · {formatDate(comment.createdAt)}</span>
                           {(isAdmin || comment.user === me) && (
                             <button type="button" className="reply__delete" onClick={() => remove(comment)}>Delete</button>

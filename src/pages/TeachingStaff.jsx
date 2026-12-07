@@ -28,7 +28,7 @@ export const TeachingStaff = () => {
         {isLoading ? <Loader /> : teachers.length ? (
           <div className="teachers-grid">
             {teachers.map((teacher) => (
-              <TeacherCard key={teacher._id} name={teacher.name} title={teacher.title}
+              <TeacherCard key={teacher._id} id={teacher._id} name={teacher.name} title={teacher.title}
                            description={teacher.description} image={teacher.image} />
             ))}
           </div>

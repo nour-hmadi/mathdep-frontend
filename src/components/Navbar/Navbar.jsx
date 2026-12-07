@@ -18,7 +18,7 @@ function Navbar() {
     setOpen(false);
     setUnfolded(null);
     const token = sessionStorage.getItem("token");
-    setUser(token ? { name: sessionStorage.getItem("first_name") || "Account",
+    setUser(token ? { id: sessionStorage.getItem("id"), name: sessionStorage.getItem("first_name") || "Account",
                       isAdmin: sessionStorage.getItem("isAdmin") === "true" } : null);
   }, [location]);
 
@@ -63,9 +63,10 @@ function Navbar() {
           {user ? (
             <>
               {user.isAdmin && <Link to="/admin-dashboard" className="site-button site-button--ghost">Dashboard</Link>}
-              <button type="button" className="site-button site-button--ghost" onClick={logout}>
-                <FaUserCircle aria-hidden="true" /> {user.name} · Sign out
-              </button>
+              <Link to={`/people/${user.id}`} className="site-button site-button--ghost" title="My profile">
+                <FaUserCircle aria-hidden="true" /> {user.name}
+              </Link>
+              <button type="button" className="site-button site-button--ghost" onClick={logout}>Sign out</button>
             </>
           ) : (
             <Link to="/login" className="site-button">Sign in</Link>
@@ -100,6 +101,7 @@ function Navbar() {
           {user ? (
             <>
               {user.isAdmin && <Link to="/admin-dashboard" className="site-button site-button--ghost">Dashboard</Link>}
+              <Link to={`/people/${user.id}`} className="site-button site-button--ghost">My profile</Link>
               <button type="button" className="site-button site-button--ghost" onClick={logout}>Sign out ({user.name})</button>
             </>
           ) : (

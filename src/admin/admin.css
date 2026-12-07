@@ -514,3 +514,8 @@
 a.admin-button {
   text-decoration: none;
 }
+
+/* A link that looks like a button (Profile) */
+a.admin-button {
+  text-decoration: none;
+}

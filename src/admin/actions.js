@@ -22,6 +22,7 @@ const ACTIONS = {
   "user.update": ["Edit, hide or deactivate an account", "users"],
   "user.role": ["Change who is an admin", "users"],
   "user.delete": ["Delete an account", "users"],
+  "profiles.update": ["Edit your profile", null],
   "gallery.create": ["Add gallery photos", "gallery"],
   "gallery.update": ["Edit gallery photos", "gallery"],
   "gallery.delete": ["Delete gallery photos", "gallery"],

@@ -132,7 +132,7 @@ function Home() {
         </div>
         <div className="teachers-grid">
           {teachers.slice(0, 4).map((teacher) => (
-            <TeacherCard key={teacher._id} name={teacher.name} title={teacher.title} image={teacher.image} />
+            <TeacherCard key={teacher._id} id={teacher._id} name={teacher.name} title={teacher.title} image={teacher.image} />
           ))}
         </div>
       </section>
