@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# Department of Mathematics: website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The React frontend of a university department's website: a public site, a Math Community where students post questions with math, profiles, and an admin dashboard. Everything on the pages comes from the API.
 
-## Available Scripts
+- **Live site:** https://mathdep-portal.netlify.app
+- **Backend repository (API):** https://github.com/nour-hmadi/final_Backend
+- **Try the dashboard:** sign in at https://mathdep-portal.netlify.app/login with `admin@example.com` / `admin123` (the sign-in page has a button that fills it in)
 
-In the project directory, you can run:
+All names, news and research on the site are fictional demo content. The server is on a free plan that sleeps, so the first page can take up to a minute to load.
 
-### `npm start`
+## Pages
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| For | Pages |
+|---|---|
+| Everyone | Home, About, Academics, Programs, Courses, Calendar and exams, Admissions, Teaching staff, Research (each post with a full article and an optional PDF), News and events, Gallery, Contact, newsletter sign-up |
+| Students | Math Community: ask questions and reply, with math (LaTeX) and a symbol toolbar with a live preview; posts appear after approval |
+| Everyone with an account | A profile page with About and Activities tabs; your own profile can be edited |
+| Admins | The dashboard (below) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Admin dashboard
 
-### `npm test`
+- **Overview:** your most frequent actions of the last 30 days, the site today (with warnings for posts waiting, unread messages and news past their due date), and the latest changes by any admin.
+- **One tab per part of the site:** pending posts, messages, news and events, teaching staff, users, newsletter, home page, gallery, research, programs, courses, calendar and admissions, site text and contact details.
+- **Every list is a table** with search, filters and sortable columns; **Add** and **Edit** open a pop-up form.
+- **News and events** have a due date; at posting time the admin chooses whether an item hides itself after that date or stays with a "past due" warning.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How the data flows
 
-### `npm run build`
+- Pages read the API (`REACT_APP_API_URL`); the site's texts, programs, courses, calendar and admissions arrive in one request (`/api/content`) and are kept for 60 seconds.
+- If the server can't be reached, built-in copies (`src/content/site.js`) are shown, so no page is ever empty.
+- Signing in stores the token for the browser tab only (`sessionStorage`): closing the tab signs you out. If the server answers 401 (expired token or deactivated account), the app signs you out and opens the sign-in page.
+- Who can see or change what (for example, a student's activity) is decided by the server; the pages only show what the API returns.
+- Math is drawn by KaTeX; the rest of the text is shown as plain text, so nothing typed by a user runs as code.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Built with
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+React 18 (Create React App), React Router 6, Axios, KaTeX, react-icons. Hosted on Netlify.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Run it locally
 
-### `npm run eject`
+The API must be running too (see the backend repository).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git clone https://github.com/nour-hmadi/mathdep-frontend.git
+cd mathdep-frontend
+npm install
+echo "REACT_APP_API_URL=http://localhost:8000" > .env.development.local
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The site opens on http://localhost:3000. `npm run build` makes the production version (Netlify uses `.env.production`, which points to the live API).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+src/pages/        one file per page (Home, Research, Math Community, Profile…)
+src/components/   shared parts: navbar, footer, page header, math text and math editor…
+src/admin/        the dashboard: one file per tab, plus the shared table and pop-up
+src/content/      the content hook (useSiteContent) and the built-in copies (site.js)
+src/api.js        the API client: adds the token, signs out on 401
+public/images/    campus photos and the research pictures
+```
 
-## Learn More
+## Credits
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Stock photos from [Pexels](https://www.pexels.com) (Pexels License). Built by Nour Hmadi: started in 2023 as a final project at Codi Tech, and reworked in 2026 with the dashboard, profiles, math editor and database-driven content.
