@@ -1,0 +1,21 @@
+# Runs the tests and a production build on every push to dev and on every pull request.
+# GitHub sets CI=true, so the build fails on any warning, the same as on Netlify.
+name: Tests
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watchAll=false
+      - run: npm run build
